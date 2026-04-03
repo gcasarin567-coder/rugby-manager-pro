@@ -1,0 +1,197 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   RUGBY MANAGER PRO — Stili globali
+   ============================================================ */
+
+@layer base {
+  :root {
+    /* Brand colors come CSS custom properties */
+    --verde:        #0A3D2E;
+    --verde-light:  #2B9B6A;
+    --oro:          #D4AF37;
+    --oro-light:    #E7CF64;
+    --background:   #F5F2EB;
+    --surface:      #FFFFFF;
+    --muted:        #8A8880;
+    --danger:       #C0392B;
+    --warning:      #E67E22;
+    --info:         #2980B9;
+
+    /* Touch targets */
+    --touch-min: 44px;
+  }
+
+  html {
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--verde);
+    min-height: 100dvh;
+  }
+
+  /* Scrollbar sottile */
+  ::-webkit-scrollbar { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(10,61,46,0.25); border-radius: 4px; }
+}
+
+@layer components {
+  /* ──────────────────────────────────────
+     BUTTON BASE
+     ────────────────────────────────────── */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 
+           font-body font-semibold rounded-xl2 
+           transition-all duration-150 active:scale-95
+           min-h-[var(--touch-min)] select-none
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oro;
+  }
+
+  .btn-primary {
+    @apply btn bg-verde-600 text-white px-6 py-3 text-base
+           hover:bg-verde-700 shadow-button;
+  }
+
+  .btn-secondary {
+    @apply btn bg-oro text-verde-900 px-6 py-3 text-base
+           hover:bg-oro-600 shadow-button;
+  }
+
+  .btn-ghost {
+    @apply btn bg-transparent text-verde-600 px-4 py-2
+           hover:bg-verde-50 border border-verde-200;
+  }
+
+  .btn-danger {
+    @apply btn bg-red-700 text-white px-6 py-3 text-base
+           hover:bg-red-800 shadow-button;
+  }
+
+  /* Bottoni XL per uso da campo (dita sporche) */
+  .btn-xl {
+    @apply btn text-lg px-8 py-5 rounded-xl3 min-h-[56px] font-bold tracking-wide;
+  }
+
+  /* ──────────────────────────────────────
+     CARD
+     ────────────────────────────────────── */
+  .card {
+    @apply bg-surface rounded-xl2 shadow-card p-4;
+  }
+
+  .card-hover {
+    @apply card cursor-pointer transition-all duration-200
+           hover:shadow-card-hover hover:-translate-y-0.5 active:translate-y-0;
+  }
+
+  /* ──────────────────────────────────────
+     INPUT
+     ────────────────────────────────────── */
+  .input-field {
+    @apply w-full bg-surface border border-verde-200 rounded-xl
+           px-4 py-3 font-body text-base text-verde-600
+           placeholder:text-muted
+           focus:outline-none focus:ring-2 focus:ring-verde-600 focus:border-transparent
+           min-h-[var(--touch-min)] transition-all;
+  }
+
+  .input-label {
+    @apply block text-sm font-semibold text-verde-600 mb-1.5;
+  }
+
+  /* ──────────────────────────────────────
+     BADGE STATO PRESENZE
+     ────────────────────────────────────── */
+  .badge-presente   { @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-green-100 text-green-800; }
+  .badge-assente    { @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-red-100 text-red-800; }
+  .badge-giustificato { @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-yellow-100 text-yellow-800; }
+  .badge-infortunato { @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-orange-100 text-orange-800; }
+
+  /* ──────────────────────────────────────
+     PAGINA HEADER
+     ────────────────────────────────────── */
+  .page-header {
+    @apply sticky top-0 z-40 bg-verde-600 text-white px-4 py-3
+           flex items-center justify-between shadow-md;
+  }
+
+  .page-title {
+    @apply font-display text-xl font-bold tracking-tight;
+  }
+
+  /* ──────────────────────────────────────
+     BOTTOM NAV
+     ────────────────────────────────────── */
+  .bottom-nav {
+    @apply fixed bottom-0 inset-x-0 z-50 bg-surface border-t border-verde-100
+           flex items-center justify-around px-2 pb-safe
+           safe-area-padding-bottom;
+  }
+
+  .bottom-nav-item {
+    @apply flex flex-col items-center gap-0.5 py-2 px-3 rounded-xl
+           text-muted transition-colors duration-150 min-w-[56px];
+  }
+
+  .bottom-nav-item.active {
+    @apply text-verde-600;
+  }
+
+  /* ──────────────────────────────────────
+     SKELETON LOADER
+     ────────────────────────────────────── */
+  .skeleton {
+    @apply animate-pulse bg-verde-100 rounded-lg;
+  }
+
+  /* ──────────────────────────────────────
+     DIVIDER CON TESTO
+     ────────────────────────────────────── */
+  .divider-text {
+    @apply relative flex items-center gap-3 text-muted text-sm;
+  }
+  .divider-text::before,
+  .divider-text::after {
+    content: '';
+    @apply flex-1 h-px bg-verde-100;
+  }
+}
+
+@layer utilities {
+  /* Padding area sicura iOS */
+  .pb-safe { padding-bottom: env(safe-area-inset-bottom, 16px); }
+  .safe-area-padding-bottom { padding-bottom: max(8px, env(safe-area-inset-bottom)); }
+
+  /* Nasconde scrollbar ma mantiene funzionalità */
+  .scrollbar-hide::-webkit-scrollbar { display: none; }
+  .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+}
+
+/* ──────────────────────────────────────
+   ANIMAZIONI PERSONALIZZATE
+   ────────────────────────────────────── */
+
+@keyframes slide-up {
+  from { transform: translateY(100%); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse-oro {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.4); }
+  50%       { box-shadow: 0 0 0 8px rgba(212, 175, 55, 0); }
+}
+
+.animate-slide-up { animation: slide-up 0.3s ease-out; }
+.animate-fade-in  { animation: fade-in  0.25s ease-out; }
+.animate-pulse-oro { animation: pulse-oro 2s infinite; }
